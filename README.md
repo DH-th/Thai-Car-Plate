@@ -2,13 +2,14 @@
 
 Open index.html in Chrome or Edge. No server, login or network connection is needed. To host on a static server, copy index.html, style.css, the three top-level JavaScript files and assets/.
 
-เปิด index.html ใน Chrome หรือ Edge ได้โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต เลือกพื้นหลังแล้วเปลี่ยนจังหวัดได้ตามต้องการ ปุ่มหัวใจจะเก็บรายการไว้ในเบราว์เซอร์นี้เท่านั้น
+เปิด index.html ใน Chrome หรือ Edge ได้โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต กรอกหมวดอักษร 1–3 ตัว เลือกจังหวัดได้สำหรับป้ายทั่วไป ส่วนป้ายกราฟิกจะกำหนดจังหวัดตามพื้นหลัง ปุ่มหัวใจจะเก็บรายการไว้ในเบราว์เซอร์นี้เท่านั้น
 
 ## Coverage
 
 - 81 graphic designs cover 77 provinces, Betong and three additional Bangkok variants. V1 denotes the default Bangkok artwork in this app. It does not date the design.
 - 31 other presets cover passenger vehicles, transport, motorcycles, taxis, service vehicles, temporary, international, diplomatic, testing, royal, police and military styles. Some vehicle classes share colors. The catalog is not a complete historical archive.
-- Pick an illustration to set its region, then change the province independently. Type Thai directly or use the keyboard button. The heart saves settings in local storage. Download PNG captures just the plate.
+- Choose the province on a standard plate. Graphic plates use the province of the selected artwork. Enter a 1–3 character prefix directly or use the Thai keyboard. The heart saves settings in local storage. Download PNG captures just the plate.
+- Passenger plates use separate letter and number positions. Number height, horizontal position and spacing depend on the number of digits. For a single prefix character, the center of the prefix block is estimated from multi-character examples. See the [DLT passenger plate layout](https://revolving.dlt.go.th/documents/regulations/rule.pdf#page=2).
 - Text, proportions and colors are illustrative. The registration line and region use reconstructed outlines from photos and image templates. Unavailable text uses a font fallback. The official embossed lettering was not available as a verified font. Import a local font under Sources & typography to override for the current session. Imported fonts are not stored in saved designs. Seals are omitted and agency abbreviations stand in for insignia. Transport codes are editable defaults. The app does not determine number availability or registration validity.
 - ภาพจำลองเพื่อการออกแบบเท่านั้น ไม่ใช่แบบพิมพ์ทางราชการ รูปแบบตัวอักษรและสีอาจต่างจากป้ายจริง ไม่มีตราราชการ และไม่ได้รวบรวมภาพทุกปีที่เคยออก
 

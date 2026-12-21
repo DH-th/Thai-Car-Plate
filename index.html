@@ -24,10 +24,10 @@
 <div class="row"><h2 data-i="Plate details|รายละเอียดป้าย"></h2><button id="reset" data-icon="reset" data-i="Reset|รีเซ็ต"></button></div>
 <div class="field"><label for="type" data-i="Plate type|ประเภทป้าย"></label><div class="control"><span id="swatch"></span><select id="type"></select></div></div>
 <div class="pair">
-<div class="field"><label for="prefix" id="prefixLabel"></label><div class="control"><input id="prefix" value="1กก" maxlength="12" autocomplete="off"><button id="keys" data-tip="Thai keyboard|แป้นพิมพ์ไทย" data-icon="keyboard"></button></div></div>
+<div class="field"><label for="prefix" id="prefixLabel"></label><div class="control"><input id="prefix" value="1กก" required minlength="1" maxlength="3" autocomplete="off"><button id="keys" data-tip="Thai keyboard|แป้นพิมพ์ไทย" data-icon="keyboard"></button></div></div>
 <div class="field"><label for="num" data-i="Number|หมายเลข"></label><input id="num" inputmode="numeric" maxlength="4" value="8888"></div>
 </div>
-<div class="field" id="provinceField"><label for="province" data-i="Province|จังหวัด"></label><div class="control"><i data-icon="pin"></i><select id="province"></select></div></div>
+<div class="field" id="provinceField"><label for="province" data-i="Province|จังหวัด"></label><div class="control"><i data-icon="pin"></i><select id="province"></select><i id="provinceLock" data-icon="lock" data-tip="Province set by background|จังหวัดกำหนดตามพื้นหลัง"></i></div></div>
 <div class="actions"><button id="download" data-icon="download" data-i="Download PNG|ดาวน์โหลด PNG"></button><button class="square" id="save" data-icon="heart" data-tip="Save plate|บันทึกป้าย"></button></div>
 </section></div>
 <section class="catalog"><div class="row"><h2 data-i="Plate backgrounds|พื้นหลังป้ายทะเบียน"></h2><div class="control search"><i data-icon="search"></i><input type="search" id="search" /></div></div>

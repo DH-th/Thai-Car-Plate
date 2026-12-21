@@ -1,4 +1,24 @@
 let custom=false
+// Serial metrics in the rectified 760 x 342 frame, indexed by digit count.
+// Each entry gives center x, center y, digit pitch, body width and height.
+const carNumbers=[
+ null,[553,114,0,72,139],[549,112,89,71,138],
+ [548,112,90,72,139],[549,111,90.5,72,140]
+]
+const graphicNumbers=[
+ null,[553,115,0,71,136],[549,114,89,71,135],
+ [548,115,89.5,72,135],[549,115,89.5,72,135]
+]
+// Regional artwork with different spacing in photographed auction samples.
+// Never use the wider figures with a three-character prefix.
+const provincialRows={
+ 11:{pair:[91,213],y:110,numbers:[null,[530,109,0,79,150],[536,112,99,81,152],[526,110,100,82,153],[530,109,100,80,151]]},
+ 14:{pair:[117,224],y:107,numbers:[null,[500,102,0,65,130],[497,101,93,67,130],[530,103,75,65,128],[514,105,86,69,131]]},
+ 28:{pair:[91,191],y:106,numbers:[null,[515,97,0,71,133],[509,102,104,75,134],[512,101,88,69,130],[516,105,92,71,135]]},
+ 66:{pair:[92,214],y:114,numbers:[null,null,null,[528,113,100,83,149],null]}
+}
+// Shoulder, upright and lower corners measured on 1กผ and 1ขข.
+const leadingOne=new Path2D('M27 0H41Q45 0 45 5V132Q45 137 40 137H26Q22 137 22 133V51Q22 46 17 46H5Q0 46 0 41V30Q0 26 5 25C17 23 21 18 22 7Q23 0 27 0Z')
 // Optical bounds come from the source masks, not a fixed-width font cell.
 const paths=new Map()
 function glyphPath(key){
@@ -33,7 +53,8 @@ async function render(canvas,s,resolution=3){
  c.lineJoin='round';c.lineCap='round'
  // Passenger plates use a tighter letter pitch than the serial digits.
  const passenger=d.layout==='car'
- const color=d.ink,province=provinces[s.area].th
+ const area=d.region||s.area
+ const color=d.ink,province=provinces[area].th
  function label(str,x,y,w,h,weight=600){
  if(!str)return
  c.save()
@@ -46,8 +67,8 @@ async function render(canvas,s,resolution=3){
  }
  c.restore()
  }
- function stamp(key,x,y,w,h){
-  const [gw,gh]=lettering[key],path=glyphPath(key)
+ function stamp(key,x,y,w,h,leading=false){
+  const [gw,gh]=leading?[45,137]:lettering[key],path=leading?leadingOne:glyphPath(key)
   c.save()
   c.translate(x-w/2,y-h/2)
   c.scale(w/gw,h/gh)
@@ -120,7 +141,7 @@ async function render(canvas,s,resolution=3){
   }
  }
  function region(y,h,max){
-  const key='P'+s.area
+  const key='P'+area
   if(custom||!lettering[key]){
    label(province,W/2,y,Math.min(max,Math.max(h*2.25,province.length*h*.55)),h,650)
    return
@@ -134,15 +155,23 @@ async function render(canvas,s,resolution=3){
   const cy=y+(top+h0/2-114)*scale
   stamp(key,W/2+(passenger ? .65 : 0),cy,Math.min(max,w0*scale),h0*scale)
  }
- // The press keeps two independent groups. In particular a narrow 1 does
- // not move its neighbours and a short serial stays in the right register.
+ // Single-letter passenger previews use the center of the measured
+ // prefix block. The one-letter temporary series is not a reference.
  function passengerRow(prefix,serial){
-  const three=prefix.length===3
+  const profile=prefix.length<=2?provincialRows[d.id]:null
+  const pair=profile?.pair||(d.region?[138,247]:[132.5,241.5])
   const wideLast='ฒญฌณ'.includes(prefix.at(-1))
-  const left=three?(wideLast?[82.5,182,291.5]:[78,178,287]):[132,241]
-  const center=serial.length===4?547.5:550
-  const pitch=89
-  const draw=(key,x)=>{
+  const triple=d.region?[79,180,290]:wideLast?[82.5,182,291.5]:[78,178,287]
+  if(/^[ก-ฮ]{3}$/.test(prefix))triple[0]=triple[1]-108
+  const singleX=profile?(pair[0]+pair[1])/2:(pair[0]+pair[1]+triple[0]-35+triple[2]+44)/4
+  const left=[[],[singleX],pair,triple][prefix.length]
+  const n=serial.length
+  const metrics=profile?.numbers[n]||(d.region?graphicNumbers:carNumbers)[n||4]
+  let [center,numberY,pitch,digitWidth,digitHeight]=metrics
+  if(d.region===38&&prefix.length<=2&&(n===1||n===4))center=554
+  if(!d.region&&n===3)center=prefix.length===3?551:545
+  const baseline=profile?.y??(d.region?115:113)
+  const draw=(key,x,isSerial=false)=>{
    const [gw,gh]=lettering[key]
    const digit=/[0-9]/.test(key)
    const extended='ชซศสปฝฟ'.includes(key)
@@ -150,7 +179,7 @@ async function render(canvas,s,resolution=3){
    const measured='4กฒ89'.includes(key)
    let height=measured?gh*134/226:digit?135:136
    let width=measured?gw*134/226:digit?(key==='1'?42:70):Math.min(99,gw*.625)
-   let y=113+({'ก':.8,'ฒ':-.7,'8':1.6,'4':.2}[key]||0)
+   let y=baseline+({'ก':.8,'ฒ':-.7,'8':1.6,'4':.2}[key]||0)
    if(extended||low){
     height=gh*136/224
     y+=(height-136)*(low ? .5 : -.5)
@@ -158,17 +187,33 @@ async function render(canvas,s,resolution=3){
    if(key==='ญ'||key==='ฌ')width=98
    if(key==='ฐ')height=158
    if(key==='ง')width=72
+   if(isSerial){
+    width=digitWidth*(key==='1' ? .605 : key==='8' ? .98 : 1)
+    height=digitHeight*(key==='4'?1.026:1)
+    y=numberY
+   }else if(key==='1'&&x===left[0]){
+    if(prefix.length===3)x=d.region?78:81
+    stamp(key,x,profile?.y??115,d.region?40:45,d.region?133:137,true)
+    return
+   }
    stamp(key,x,y,width,height)
   }
-  Array.from(prefix).forEach((k,j)=>draw(k,left[j]))
-  Array.from(serial).forEach((k,j)=>draw(k,center+pitch*(j-(serial.length-1)/2)+(k==='8'?1.2:k==='9'?-1:0)))
+  if(!custom&&/^[0-9ก-ฮ]+$/.test(prefix)&&Array.from(prefix).every(k=>lettering[k])){
+   Array.from(prefix).forEach((k,j)=>draw(k,left[j]))
+  }else if(prefix){
+   const span=left.at(-1)-left[0]+88
+   reg(prefix,(left[0]+left.at(-1))/2,baseline,span,134)
+  }
+  if(custom)reg(serial,center,numberY,pitch*(n-1)+(serial==='1' ? .605 : 1)*digitWidth,digitHeight)
+  else Array.from(serial).forEach((k,j)=>draw(k,center+pitch*(j-(n-1)/2),true))
  }
- const a=s.prefix,b=s.num
+ const prefix=cleanPrefix(d,s.prefix),b=s.num
+ const a=d.id==='royal'&&prefix==='รยล'?'ร.ย.ล.':prefix
  if(test){reg(a,215,106,Math.min(340,a.length*96),120);reg(b,215,274,Math.min(360,b.length*97),143);region(439,76,371)}
  else if(bike){reg(a,215,122,Math.min(349,104*a.length),156);region(261,60,381);reg(b,215,411,Math.min(367,96*b.length),167)}
  else if(dip){reg(d.prefix,154,61,51,66);reg(a,154,153,Math.min(167,a.length*50),76);label('-',283,108,66,13);reg(b,527,108,Math.min(364,b.length*95),153)}
  else if(bus){label('THAILAND',380,59,260,46,750);reg(s.code,665,58,Math.min(115,35*s.code.length),49);reg(a,173,185,Math.min(221,a.length*90),155);label('-',301,185,36,14);reg(b,515,185,Math.min(349,b.length*90),155);region(312,64,580)}
- else if(passenger&&!custom&&/^[0-9]?[ก-ฮ]{2}$/.test(a)&&Array.from(a).every(k=>lettering[k])&&/^[0-9]{1,4}$/.test(b)){
+ else if(passenger&&/^[0-9]{0,4}$/.test(b)){
   passengerRow(a,b)
   region(265.5,75,610)
  }
@@ -180,7 +225,7 @@ async function render(canvas,s,resolution=3){
  const mid=W/2+(passenger ? 1.3 : 0)
  reg(a,mid-(right+gap)/2,y,left,h)
  reg(b,mid+(left+gap)/2,y,right,h)
- if(d.layout==='travel'){label('THAILAND',362,268,340,66,750);reg(travelCodes[s.area],653,269,travelCodes[s.area].length*35,59)}
+ if(d.layout==='travel'){label('THAILAND',362,268,340,66,750);reg(travelCodes[area],653,269,travelCodes[area].length*35,59)}
  else if(!single)region(265.5,75,610)
  }
 }

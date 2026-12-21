@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id)
 const icons={
+lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
 heart:'M20.5 5.6a5.5 5.5 0 0 0-7.8 0l-.7.8-.8-.8a5.5 5.5 0 0 0-7.8 7.8L12 21.6l8.5-8.2a5.5 5.5 0 0 0 0-7.8Z',
 expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
 left:'m14.5 6-6 6 6 6',right:'m9.5 6 6 6-6 6',
@@ -14,6 +15,13 @@ function icon(key,size=19){return '<svg width="'+size+'" height="'+size+'" viewB
 let lang='en',filter=0,limit=18,list=[],timer
 const defaults={id:1,area:1,prefix:'1กก',num:'8888',code:'10'}
 let state={...defaults},saved=[]
+function normalizePlate(s){
+ const d=design(s.id)
+ if(d.region){s.area=d.region;s.code=busCodes[d.region]}
+ const fallback=d.layout==='dip'?'01':d.prefix||defaults.prefix
+ s.prefix=cleanPrefix(d,s.prefix)||fallback
+ return s
+}
 try{saved=JSON.parse(localStorage.plateStudio||'[]').filter(s=>design(s.id));lang=localStorage.plateLanguage==='th'?'th':'en'}catch{}
 const tr=str=>str.split('|')[lang==='th'?1:0]||str.split('|')[0]
 const dialog=document.querySelector('dialog')
@@ -66,18 +74,19 @@ function gallery(){
 }
 function choose(d){
  const old=design(state.id)
- if(d.id===state.id){if(d.region){state.area=d.region;state.code=busCodes[state.area]}sync();return}
- if(d.id===81&&state.prefix===defaults.prefix)state.prefix='โชคดี'
- else if(d.layout==='dip')state.prefix=old.layout==='dip'?state.prefix:'01'
+ if(d.id===state.id){sync();return}
+ if(d.layout==='dip')state.prefix=old.layout==='dip'?state.prefix:'01'
  else if(d.prefix)state.prefix=d.prefix
- else if(old.prefix||old.layout==='dip'||(old.id===81&&state.prefix==='โชคดี'))state.prefix=defaults.prefix
+ else if(old.prefix||old.layout==='dip')state.prefix=defaults.prefix
  state.id=d.id
- if(d.region){state.area=d.region;state.code=busCodes[state.area]}
  if(d.layout==='bus'||d.layout==='single')state.num=state.num.slice(0,d.layout==='bus'?4:6)
  else state.num=state.num.slice(0,4)
  sync()
 }
-function indexOfPlate(){return saved.findIndex(p=>JSON.stringify(p)===JSON.stringify(state))}
+function indexOfPlate(){
+ const current=JSON.stringify(state)
+ return saved.findIndex(p=>JSON.stringify(normalizePlate({...p}))===current)
+}
 function paint(){
  render($('plate'),{...state})
  const liked=indexOfPlate()!==-1
@@ -86,17 +95,20 @@ function paint(){
  tip($('save'),liked?'Remove saved plate|ลบป้ายที่บันทึก':'Save plate|บันทึกป้าย')
 }
 function sync(){
+ normalizePlate(state)
  const d=design(state.id),dip=d.layout==='dip',bus=d.layout==='bus'
  $('type').value=d.region&&d.id<=78?'graphic':d.id
  $('swatch').style.background=d.bg
  $('swatch').style.borderBottom=d.region?'':'3px solid '+d.ink
  $('prefix').value=state.prefix;$('num').value=state.num;$('province').value=state.area
  $('num').maxLength=d.layout==='single'?6:4
- $('prefix').maxLength=dip?3:bus?2:12
+ $('prefix').maxLength=prefixLimit(d)
  $('prefix').inputMode=dip||bus?'numeric':'text'
  $('keys').hidden=dip||bus
- $('prefixLabel').textContent=tr(dip?'Mission code|รหัสประเทศ':bus?'Series|หมวดเลข':'Prefix|หมวดอักษร')
+ $('prefixLabel').textContent=tr(dip?'Mission code|รหัสประเทศ':bus?'Series|หมวดเลข':'Prefix (1–3)|หมวดอักษร (1–3)')
  $('provinceField').hidden=dip||d.layout==='single'
+ $('province').disabled=!!d.region
+ $('province').title=d.region?tr($('provinceLock').dataset.tip):''
  $('codeField').hidden=!bus
  $('code').value=state.code
  $('current').textContent=tr(d.name)
@@ -105,10 +117,18 @@ function sync(){
 $('provinceField').insertAdjacentHTML('afterend','<div id="codeField" class="field"><label for="code" data-i="Province code|รหัสจังหวัด"></label><input id="code" inputmode="numeric" maxlength="3"></div>')
 for(const key of ['prefix','num','code'])$(key).oninput=e=>{
  const el=e.target
- if(el.inputMode==='numeric')el.value=el.value.replace(/[๐-๙]/g,x=>x.charCodeAt(0)-3664).replace(/\D/g,'')
+ if(key==='prefix'){
+  const value=cleanPrefix(design(state.id),el.value)
+  if(value!==el.value)el.value=value
+ }
+ else if(el.inputMode==='numeric')el.value=el.value.replace(/[๐-๙]/g,x=>x.charCodeAt(0)-3664).replace(/\D/g,'')
  state[key]=el.value;paint()
 }
-$('province').onchange=e=>{state.area=+e.target.value;state.code=busCodes[state.area];$('code').value=state.code;paint()}
+$('province').onchange=e=>{
+ const region=design(state.id).region
+ if(region){e.target.value=region;return}
+ state.area=+e.target.value;state.code=busCodes[state.area];$('code').value=state.code;paint()
+}
 $('type').onchange=e=>{
  filter=0;$('search').value=''
  choose(design(e.target.value==='graphic'?state.area:(Number(e.target.value)||e.target.value)))
@@ -133,13 +153,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('scene').classList
 $('keys').onclick=()=>{
  modal('Thai keyboard|แป้นพิมพ์ไทย')
  const node=document.createElement('div');node.className='keyboard';$('body').append(node)
- function change(v){state.prefix=v.slice(0,12);$('prefix').value=state.prefix;$('heading').textContent=state.prefix||tr('Prefix|หมวดอักษร');paint()}
+ const keys=Array.from('1234567890กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮะาัำิีึืุูเแโใไ่้๊๋์',x=>button(x,()=>change(state.prefix+x),node))
+ const erase=button('⌫',()=>change(state.prefix.slice(0,-1)),node)
+ const done=button(tr('Done|เสร็จ'),()=>dialog.close(),$('body'))
+ done.className='back'
+ function change(v){
+  state.prefix=cleanPrefix(design(state.id),v)
+  $('prefix').value=state.prefix
+  $('heading').textContent=(state.prefix||tr('Prefix|หมวดอักษร'))+' · '+state.prefix.length+'/'+$('prefix').maxLength
+  for(const key of keys)key.disabled=state.prefix.length>=$('prefix').maxLength
+  erase.disabled=done.disabled=!state.prefix
+  paint()
+ }
  change(state.prefix)
- for(const x of '1234567890กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮะาัำิีึืุูเแโใไ่้๊๋์')button(x,()=>change(state.prefix+x),node)
- button('⌫',()=>change(state.prefix.slice(0,-1)),node)
- button(tr('Done|เสร็จ'),()=>dialog.close(),$('body')).className='back'
+}
+function validPrefix(){
+ if(state.prefix)return true
+ toast('Enter a prefix first|กรุณากรอกหมวดทะเบียนก่อน')
+ $('prefix').focus()
+ return false
 }
 $('download').onclick=async()=>{
+ if(!validPrefix())return
  const canvas=document.createElement('canvas')
  try{
  await render(canvas,{...state})
@@ -148,6 +183,7 @@ $('download').onclick=async()=>{
 }
 function persist(){try{localStorage.plateStudio=JSON.stringify(saved)}catch{toast('Saved for this session only|บันทึกเฉพาะครั้งนี้')}paint()}
 $('save').onclick=()=>{
+ if(!validPrefix())return
  const i=indexOfPlate()
  if(i<0){saved.unshift({...state});toast('Plate saved|บันทึกป้ายแล้ว')}
  else{saved.splice(i,1);toast('Plate removed|ลบป้ายแล้ว')}
@@ -161,7 +197,7 @@ $('saved').onclick=()=>{
  saved.forEach((s,i)=>{
  const cell=document.createElement('div');grid.append(cell)
  const b=button('',()=>{state={...s};filter=0;$('search').value='';sync();dialog.close()},cell)
- const cv=document.createElement('canvas');b.append(cv);tip(b,'Edit|แก้ไข');render(cv,s)
+ const cv=document.createElement('canvas');b.append(cv);tip(b,'Edit|แก้ไข');render(cv,normalizePlate({...s}))
  button(tr('Remove|ลบ'),()=>{saved.splice(i,1);persist();dialog.close();$('saved').click()},cell)
  })
 }

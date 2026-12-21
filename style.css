@@ -51,6 +51,9 @@ input,select{width:100%;min-width:0;height:48px;background:white;border:1px soli
 .control{position:relative}
 .control i,#swatch,#keys{position:absolute;top:50%;transform:translateY(-50%);color:var(--muted);left:14px;pointer-events:none}
 .control i+input,select{padding-left:42px}
+#province:disabled{background:#f5f7fb;color:#42516c;opacity:1;-webkit-text-fill-color:currentColor;cursor:default;padding-right:42px}
+#provinceLock{left:auto;right:14px}
+#province:enabled+#provinceLock{display:none}
 #keys{pointer-events:auto;left:auto;right:11px;padding:4px}
 #keys:hover{color:var(--blue)}
 select{appearance:none;padding-right:34px;text-overflow:ellipsis;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23465471' stroke-width='1.7'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center/19px}
@@ -91,6 +94,7 @@ dialog::backdrop{background:#101e3a73;backdrop-filter:blur(4px)}
 #body input{height:auto;padding:10px}
 .keyboard{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
 .keyboard button,.back{background:#f0f4fc;padding:5px;border-radius:7px;font-size:18px}
+.keyboard button:disabled{opacity:.45;cursor:default;color:var(--muted)}
 .back{padding:6px 18px;margin:10px 0 0 auto}
 .savedGrid{grid-template-columns:1fr 1fr}
 .savedGrid button, .savedGrid canvas{width:100%}

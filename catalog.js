@@ -33,12 +33,19 @@ add('staff','Embassy staff|เจ้าหน้าที่สถานทู�
 add('org','International organization|องค์การระหว่างประเทศ',3,aqua,white,'dip','อ')
 add('tc','Test vehicle|รถทดสอบ',3,white,black,'car','TC')
 add('qc','Quality control|รถทดสอบคุณภาพ',3,white,black,'car','QC')
-add('royal','Royal Household|สำนักพระราชวัง',3,black,white,'single','ร.ย.ล.')
+add('royal','Royal Household|สำนักพระราชวัง',3,black,white,'single','รยล')
 add('king','Royal vehicle|รถยนต์พระที่นั่ง',3,white,black,'car','1ด')
 add('police','Police|ตำรวจ',3,'#771934',white,'single','ตร.')
 add('army','Military|รถทหาร',3,black,white,'single','ทบ.')
 add('combat','Military · combat|รถทหารรบ',3,white,red,'single','ทบ.')
 const design=id=>designs.find(d=>d.id===id)
+const prefixLimit=d=>d.layout==='bus'?2:3
+function cleanPrefix(d,value){
+ let text=String(value??'').replace(/\s/g,'')
+ if(d.id==='royal'&&text==='ร.ย.ล.')text='รยล'
+ if(d.layout==='bus'||d.layout==='dip')text=text.replace(/[๐-๙]/g,x=>x.charCodeAt(0)-3664).replace(/\D/g,'')
+ return text.slice(0,prefixLimit(d))
+}
 const pictures={}
 function picture(d){
  if(!d.region)return
