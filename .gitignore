@@ -1,0 +1,9 @@
+# Local research data and generated archives
+/references/
+/tools/
+/archives/
+*.zip
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
