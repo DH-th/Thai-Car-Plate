@@ -62,10 +62,12 @@ select{appearance:none;padding-right:34px;text-overflow:ellipsis;background:whit
 .pair>*{width:calc(50% - 7px)}
 .pair input{font-size:18px;font-weight:600}
 #prefix{padding-right:40px}
-.actions{margin-top:auto;padding-top:6px;gap:12px}
+.actions{margin-top:auto;padding-top:6px;gap:9px;container-type:inline-size}
 .actions button{height:51px;border-radius:12px;font-size:16px;font-weight:700}
-#download{background:var(--blue);color:white;flex:1;box-shadow:0 3px 6px #1749ff20}
-#download:hover{background:#204ad8}
+#download,#saveImage{background:var(--blue);color:white;flex:1;box-shadow:0 3px 6px #1749ff20}
+#download:hover,#saveImage:hover{background:#204ad8}
+#share{background:#eef3ff;color:var(--blue);padding:0 16px}
+#share:hover{background:#e1eaff}
 #save{width:53px;border:1px solid var(--line)}
 .liked{color:#ee4464}
 .liked svg{fill:currentColor}
@@ -111,3 +113,27 @@ dialog::backdrop{background:#101e3a73;backdrop-filter:blur(4px)}
 #swatch{background-size:cover!important;background-position:center!important}
 @media(max-width:600px){#plate{height:calc(100% - 100px)}#saved{width:24px;overflow:hidden;justify-content:flex-start;color:transparent}#saved svg{color:var(--muted)}#current{max-width:185px}}
 .thumb canvas{position:absolute;width:100%;height:100%;object-fit:contain}.thumb:has(canvas){box-shadow:none;background:#e9edf5}
+dialog.sharing{width:min(440px,94%);max-height:94dvh;padding:20px 24px 24px}
+.sharing #body{margin-top:12px}
+.sharePreview{width:min(100%,42vh);margin:auto;aspect-ratio:1;overflow:hidden;border-radius:15px;box-shadow:0 2px 12px #233c7214;border:1px solid var(--line);background:#f4f7fd}
+.sharePreview img{display:block;width:100%}
+.networks,.shareTools{display:flex;gap:9px}
+.networks{margin-top:16px}
+.networks button,.shareTools button{flex:1;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:650}
+.networks button{flex-direction:column;padding:10px 2px 7px;gap:3px}
+.networks button:hover,.shareTools button:hover{background:#f3f6ff}
+.shareTools button{height:46px}
+.shareNote{margin:13px 0;color:#52607a;font-size:14px;text-align:center;line-height:1.5}
+#body .shareNote a{white-space:nowrap;font-weight:700}
+@container (max-width:345px){
+ .actions button{font-size:14px;gap:5px}
+ #share{padding:0 10px}
+ #save{width:42px}
+}
+@container (max-width:280px){#download svg{display:none}#download,#share{font-size:13px}}
+@container (max-width:260px){#share svg{display:none}}
+@media(max-width:410px){
+ dialog.sharing{padding:14px}
+ .shareTools button,.networks button{font-size:13px;gap:4px}
+ .shareTools,.networks{gap:6px}
+}

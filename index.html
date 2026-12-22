@@ -28,13 +28,14 @@
 <div class="field"><label for="num" data-i="Number|หมายเลข"></label><input id="num" inputmode="numeric" maxlength="4" value="8888"></div>
 </div>
 <div class="field" id="provinceField"><label for="province" data-i="Province|จังหวัด"></label><div class="control"><i data-icon="pin"></i><select id="province"></select><i id="provinceLock" data-icon="lock" data-tip="Province set by background|จังหวัดกำหนดตามพื้นหลัง"></i></div></div>
-<div class="actions"><button id="download" data-icon="download" data-i="Download PNG|ดาวน์โหลด PNG"></button><button class="square" id="save" data-icon="heart" data-tip="Save plate|บันทึกป้าย"></button></div>
+<div class="actions"><button id="download" data-icon="download" data-i="Download PNG|ดาวน์โหลด PNG"></button><button id="share" data-icon="share" data-i="Share|แชร์" aria-haspopup="dialog"></button><button class="square" id="save" data-icon="heart" data-tip="Save plate|บันทึกป้าย"></button></div>
 </section></div>
 <section class="catalog"><div class="row"><h2 data-i="Plate backgrounds|พื้นหลังป้ายทะเบียน"></h2><div class="control search"><i data-icon="search"></i><input type="search" id="search" /></div></div>
 <div id="filters"></div><div id="grid"></div><button id="more"></button></section>
 <footer><span data-i="For visual previews only|สำหรับจำลองภาพเท่านั้น"></span><button id="about" data-i="Sources & typography|แหล่งข้อมูลและแบบอักษร"></button></footer>
 </main>
-<dialog><div class="row"><h2 id="heading"></h2><button class="square" id="close" data-icon="x" aria-label="Close"></button></div><div id="body"></div></dialog>
+<dialog aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="square" id="close" data-icon="x" data-tip="Close|ปิด"></button></div><div id="body"></div></dialog>
 <div id="toast" role="status"></div>
 <script src="assets/provinces.js"></script><script>if(location.protocol==="file:")document.write('<script src="assets/offline.js"><\/script>')</script><script src="catalog.js"></script><script src="assets/lettering.js"></script><script src="render.js"></script><script src="app.js"></script>
+<script src="assets/share-code.js"></script><script src="share.js"></script>
 </body></html>

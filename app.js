@@ -1,5 +1,7 @@
 const $=id=>document.getElementById(id)
 const icons={
+share:'M12 15V3m-4.5 4.5L12 3l4.5 4.5M5 11H4v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8h-1',
+copy:'M9 9h11v12H9zM15 6V3H4v12h2',
 lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
 heart:'M20.5 5.6a5.5 5.5 0 0 0-7.8 0l-.7.8-.8-.8a5.5 5.5 0 0 0-7.8 7.8L12 21.6l8.5-8.2a5.5 5.5 0 0 0 0-7.8Z',
 expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',

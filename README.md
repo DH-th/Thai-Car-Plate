@@ -1,8 +1,16 @@
 # PlateStudio
 
-Open index.html in Chrome or Edge. No server, login or network connection is needed. To host on a static server, copy index.html, style.css, the three top-level JavaScript files and assets/.
+Open index.html in Chrome or Edge. To host on a static server, copy index.html, style.css, all four top-level JavaScript files and assets/.
 
 เปิด index.html ใน Chrome หรือ Edge ได้โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต กรอกหมวดอักษร 1–3 ตัว เลือกจังหวัดได้สำหรับป้ายทั่วไป ส่วนป้ายกราฟิกจะกำหนดจังหวัดตามพื้นหลัง ปุ่มหัวใจจะเก็บรายการไว้ในเบราว์เซอร์นี้เท่านั้น
+
+## Share a plate
+
+**Share** prepares a square 1080 × 1080 PNG on your device. It includes the skyline, your plate, the website address and a QR code pointing to [chokdeets.com](https://chokdeets.com/). The QR opens the designer's home page. It contains no plate information.
+
+Choose Instagram, Facebook or LINE. On devices with file sharing, pick the app in the system share sheet. If your browser cannot share files, the first platform selection downloads the image for you to attach manually. You can also use **Save image** or **Copy image** where available. No post is made automatically. **Download PNG** still saves the plate alone.
+
+กด **แชร์** เพื่อสร้างภาพ PNG ขนาด 1080 × 1080 พิกเซล พร้อมชื่อเว็บไซต์และคิวอาร์โค้ด เลือก Instagram, Facebook หรือ LINE แล้วเลือกแอปในเมนูแชร์ของอุปกรณ์ หากเบราว์เซอร์ไม่รองรับการแชร์ไฟล์ ระบบจะดาวน์โหลดภาพให้แนบในแอปเอง คุณยังสามารถกด **ดาวน์โหลด PNG** เพื่อบันทึกเฉพาะป้ายได้
 
 ## Coverage
 
@@ -20,7 +28,7 @@ Open index.html in Chrome or Edge. No server, login or network connection is nee
 - [Province names](https://github.com/kongvut/thai-province-data) with Betong added separately.
 - [Vehicle classes and layouts](https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Thailand), [special vehicles](https://globallicenseplates.com/en/countries/thailand/special-plates/), [international codes](https://legal.dlt.go.th/gen2/app/api/legal-download.php?file=article_20231027_154444_af609bd2.pdf#page=6), [province code reference](https://oiceservice.oic.or.th/document/Law/file/07126/ibs.pdf#page=125).
 - [Google Fonts](https://github.com/google/fonts) — DM Sans, Noto Sans Thai and Noto Sans Thai Looped. OFL files accompany each font in assets/fonts.
-- The scenic preview backdrop is original SVG artwork. The downloaded PNG excludes it.
+- The scenic preview backdrop is original SVG artwork. It appears in the share image.
 
 ## Lettering sources
 
