@@ -10,11 +10,11 @@ The [Thai simulator](https://chokdeets.com/) is the default page. The [English s
 
 ## Share a plate
 
-**Share** prepares a square 1080 × 1080 PNG on your device. It includes the skyline, your plate, the website address and a QR code pointing to [chokdeets.com](https://chokdeets.com/). The QR opens the designer's home page. It contains no plate information.
+**Share** prepares a square 1080 × 1080 PNG on your device. A diagonal [chokdeets.com](https://chokdeets.com/) watermark repeats across the plate and skyline. The footer shows the website and a QR code that opens the designer's home page. It contains no plate information.
 
 Choose Instagram, Facebook or LINE. On devices with file sharing, pick the app in the system share sheet. If your browser cannot share files, the first platform selection downloads the image for you to attach manually. You can also use **Save image** or **Copy image** where available. No post is made automatically. **Download PNG** still saves the plate alone.
 
-กด **แชร์** เพื่อสร้างภาพ PNG ขนาด 1080 × 1080 พิกเซล พร้อมชื่อเว็บไซต์และคิวอาร์โค้ด เลือก Instagram, Facebook หรือ LINE แล้วเลือกแอปในเมนูแชร์ของอุปกรณ์ หากเบราว์เซอร์ไม่รองรับการแชร์ไฟล์ ระบบจะดาวน์โหลดภาพให้แนบในแอปเอง คุณยังสามารถกด **ดาวน์โหลด PNG** เพื่อบันทึกเฉพาะป้ายได้
+กด **แชร์** เพื่อสร้างภาพ PNG ขนาด 1080 × 1080 พิกเซล พร้อมลายน้ำ chokdeets.com แนวทแยงบนป้ายและพื้นหลัง ด้านล่างเป็นชื่อเว็บไซต์และคิวอาร์โค้ด เลือก Instagram, Facebook หรือ LINE แล้วเลือกแอปในเมนูแชร์ของอุปกรณ์ หากเบราว์เซอร์ไม่รองรับการแชร์ไฟล์ ระบบจะดาวน์โหลดภาพให้แนบในแอปเอง คุณยังสามารถกด **ดาวน์โหลด PNG** เพื่อบันทึกเฉพาะป้ายโดยไม่มีลายน้ำ
 
 ## Coverage
 

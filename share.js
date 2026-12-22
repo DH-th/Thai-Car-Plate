@@ -11,6 +11,33 @@ const networks=[
   help:'Save the image and attach it in a LINE chat, or paste it from your clipboard.|บันทึกภาพแล้วแนบในแชท LINE หรือวางภาพจากคลิปบอร์ด'}
 ]
 
+function drawShareWatermark(ctx,width,height){
+ // Align the diagonals across the plate and skyline, clear of the QR footer.
+ const dx=width/3,dy=height/5
+ ctx.save()
+ ctx.beginPath()
+ ctx.rect(0,0,width,height)
+ ctx.clip()
+ ctx.font='800 32px DM'
+ ctx.textAlign='center'
+ ctx.textBaseline='middle'
+ ctx.fillStyle='rgba(23,46,89,.15)'
+ ctx.strokeStyle='rgba(255,255,255,.23)'
+ ctx.lineWidth=1.5
+ ctx.lineJoin='round'
+ for(let y=dy/2;y<height;y+=dy){
+  for(let x=dx/2;x<width;x+=dx){
+   ctx.save()
+   ctx.translate(x,y)
+   ctx.rotate(-Math.atan2(dy,dx))
+   ctx.strokeText(shareCode.domain,0,0,dx*.8)
+   ctx.fillText(shareCode.domain,0,0,dx*.8)
+   ctx.restore()
+  }
+ }
+ ctx.restore()
+}
+
 async function shareArtwork(plate){
  const source=document.createElement('canvas'),sky=new Image()
  sky.src=typeof offline==='undefined'?'assets/skyline.svg':offline.scene
@@ -20,7 +47,8 @@ async function shareArtwork(plate){
  const ctx=card.getContext('2d')
  ctx.fillStyle='white'
  ctx.fillRect(0,0,1080,1080)
- ctx.drawImage(sky,0,0,1080,810)
+ const sceneHeight=810
+ ctx.drawImage(sky,0,0,card.width,sceneHeight)
  const scale=Math.min(914/source.width,658/source.height)
  const w=source.width*scale,h=source.height*scale
  ctx.save()
@@ -30,6 +58,7 @@ async function shareArtwork(plate){
  ctx.shadowOffsetY=24
  ctx.drawImage(source,(1080-w)/2,382-h/2,w,h)
  ctx.restore()
+ drawShareWatermark(ctx,card.width,sceneHeight)
 
  // Reuse the site's mark and wordmark, leaving the QR quiet zone white.
  ctx.save()
@@ -89,7 +118,7 @@ $('share').onclick=async()=>{
  if(!dialog.open||!root.isConnected)return
  shareURL=URL.createObjectURL(blob)
  preview.src=shareURL
- preview.alt=tr('Share image with website and QR code|ภาพพร้อมเว็บไซต์และคิวอาร์โค้ด')+' · '+plate.prefix+' '+plate.num
+ preview.alt=tr('Plate with diagonal website watermark and QR code|ภาพป้ายทะเบียนพร้อมลายน้ำชื่อเว็บไซต์แนวทแยงและคิวอาร์โค้ด')+' · '+plate.prefix+' '+plate.num
  const filename='PlateStudio-'+(plate.num||'plate')+'.png'
  let payload
  try{
