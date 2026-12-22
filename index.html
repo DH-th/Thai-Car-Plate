@@ -1,38 +1,93 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plate Studio — Thai Plate Designer</title>
+<base href="./">
+<title data-i="Thai License Plate Simulator &amp; Designer – PlateStudio|จำลองป้ายทะเบียนรถไทย ลองจัดเลขและหมวดอักษร – PlateStudio">จำลองป้ายทะเบียนรถไทย ลองจัดเลขและหมวดอักษร – PlateStudio</title>
+<meta name="description" data-i="Design a Thai license plate online for free. Try Thai letters and numbers on a standard plate or a provincial graphic plate, then download your preview as a PNG.|จำลองป้ายทะเบียนรถไทยออนไลน์ฟรี ลองจับคู่หมวดอักษรกับเลขทะเบียน 1–4 หลัก เลือกป้ายขาวหรือป้ายประมูลกราฟิกตามจังหวัด แล้วดาวน์โหลดภาพตัวอย่างได้ทันที" content="จำลองป้ายทะเบียนรถไทยออนไลน์ฟรี ลองจับคู่หมวดอักษรกับเลขทะเบียน 1–4 หลัก เลือกป้ายขาวหรือป้ายประมูลกราฟิกตามจังหวัด แล้วดาวน์โหลดภาพตัวอย่างได้ทันที">
+<link rel="canonical" href="https://chokdeets.com/">
+<link rel="alternate" hreflang="en" href="https://chokdeets.com/en/">
+<link rel="alternate" hreflang="th" href="https://chokdeets.com/">
+<link rel="alternate" hreflang="x-default" href="https://chokdeets.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PlateStudio">
+<meta property="og:url" content="https://chokdeets.com/">
+<meta property="og:title" content="จำลองป้ายทะเบียนรถไทย ลองจัดเลขและหมวดอักษร – PlateStudio">
+<meta property="og:description" content="จำลองป้ายทะเบียนรถไทยออนไลน์ฟรี ลองจับคู่หมวดอักษรกับเลขทะเบียน 1–4 หลัก เลือกป้ายขาวหรือป้ายประมูลกราฟิกตามจังหวัด แล้วดาวน์โหลดภาพตัวอย่างได้ทันที">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image" content="https://chokdeets.com/assets/thai-license-plate-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-i="Bangkok graphic license plate with the number 1กก 8888|ตัวอย่างป้ายทะเบียนกราฟิกกรุงเทพมหานคร 1กก 8888" content="ตัวอย่างป้ายทะเบียนกราฟิกกรุงเทพมหานคร 1กก 8888">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/skyline.svg" as="image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"WebSite","@id":"https://chokdeets.com/#website","url":"https://chokdeets.com/","name":"PlateStudio","inLanguage":["en","th"]},
+    {"@type":"WebApplication","name":"PlateStudio","url":"https://chokdeets.com/","isPartOf":{"@id":"https://chokdeets.com/#website"},"applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["en","th"],"isAccessibleForFree":true,"image":"https://chokdeets.com/assets/thai-license-plate-preview.png"}
+  ]
+}
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="./"><svg width="39" height="35" viewBox="0 0 40 36" fill="none"><rect y="2" width="40" height="32" rx="10" fill="#315eff"/><path d="M6 26L15 10H18L13 26ZM34 26L25 10H22L27 26Z" fill="white"/><path stroke="white" stroke-width="2" d="M20 11v3m0 3v3m0 3v4"/></svg>Plate<span>Studio</span></a>
-<nav><button id="designer" class="active" data-i="Designer|ออกแบบ"></button><button id="saved" data-icon="heart" data-i="Saved plates|ป้ายที่บันทึก"></button></nav>
-<div class="langs"><button id="en">EN</button><button id="th">ไทย</button></div>
+<nav><button id="designer" class="active" data-i="Designer|ออกแบบ">ออกแบบ</button><button id="saved" data-icon="heart" data-i="Saved plates|ป้ายที่บันทึก">ป้ายที่บันทึก</button></nav>
+<div class="langs"><a id="th" lang="th" hreflang="th" href="./" aria-label="ภาษาไทย">ไทย</a><a id="en" lang="en" hreflang="en" href="en/" aria-label="English">EN</a></div>
 </div></header>
 <main class="wrap">
-<h1 data-i="Thai plate designer|ออกแบบป้ายทะเบียนไทย"></h1>
+<h1 data-i="Thai license plate simulator|จำลองป้ายทะเบียนรถไทย">จำลองป้ายทะเบียนรถไทย</h1>
+<p class="intro" data-i="Try Thai letters and numbers on a standard plate or choose a graphic background from any of Thailand’s 77 provinces.|ลองจับคู่หมวดอักษรกับเลขทะเบียนบนป้ายขาว หรือเลือกป้ายกราฟิกจากทั้ง 77 จังหวัด">ลองจับคู่หมวดอักษรกับเลขทะเบียนบนป้ายขาว หรือเลือกป้ายกราฟิกจากทั้ง 77 จังหวัด</p>
+<noscript><p data-i="Turn on JavaScript to try your own plate combination.|เปิดใช้งาน JavaScript เพื่อลองจัดหมวดอักษรและเลขทะเบียนของคุณ">เปิดใช้งาน JavaScript เพื่อลองจัดหมวดอักษรและเลขทะเบียนของคุณ</p></noscript>
 <div class="workspace">
 <section class="scene" id="scene">
-<div class="badge" data-i="Live preview|ตัวอย่างสด"></div>
+<div class="badge" data-i="Live preview|ตัวอย่างสด">ตัวอย่างสด</div>
 <button id="expand" class="square" data-icon="expand" data-tip="Full screen|เต็มจอ"></button>
-<canvas id="plate" width="1800" height="840"></canvas>
+<canvas id="plate" width="1800" height="840" role="img"></canvas>
+<img id="initialPlate" src="assets/examples/bangkok.webp" width="760" height="342" fetchpriority="high" data-alt="Bangkok graphic plate 1กก 8888|ป้ายทะเบียนกราฟิก 1กก 8888 กรุงเทพมหานคร" alt="ป้ายทะเบียนกราฟิก 1กก 8888 กรุงเทพมหานคร">
 <div class="cycle"><button id="prev" data-icon="left" data-tip="Previous design|แบบก่อนหน้า"></button><strong id="current"></strong><button id="next" data-icon="right" data-tip="Next design|แบบถัดไป"></button></div>
 </section>
 <section class="panel">
-<div class="row"><h2 data-i="Plate details|รายละเอียดป้าย"></h2><button id="reset" data-icon="reset" data-i="Reset|รีเซ็ต"></button></div>
-<div class="field"><label for="type" data-i="Plate type|ประเภทป้าย"></label><div class="control"><span id="swatch"></span><select id="type"></select></div></div>
+<div class="row"><h2 data-i="Plate details|รายละเอียดป้าย">รายละเอียดป้าย</h2><button id="reset" data-icon="reset" data-i="Reset|รีเซ็ต">รีเซ็ต</button></div>
+<div class="field"><label for="type" data-i="Plate type|ประเภทป้าย">ประเภทป้าย</label><div class="control"><span id="swatch"></span><select id="type"></select></div></div>
 <div class="pair">
 <div class="field"><label for="prefix" id="prefixLabel"></label><div class="control"><input id="prefix" value="1กก" required minlength="1" maxlength="3" autocomplete="off"><button id="keys" data-tip="Thai keyboard|แป้นพิมพ์ไทย" data-icon="keyboard"></button></div></div>
-<div class="field"><label for="num" data-i="Number|หมายเลข"></label><input id="num" inputmode="numeric" maxlength="4" value="8888"></div>
+<div class="field"><label for="num" data-i="Number|หมายเลข">หมายเลข</label><input id="num" inputmode="numeric" maxlength="4" value="8888"></div>
 </div>
-<div class="field" id="provinceField"><label for="province" data-i="Province|จังหวัด"></label><div class="control"><i data-icon="pin"></i><select id="province"></select><i id="provinceLock" data-icon="lock" data-tip="Province set by background|จังหวัดกำหนดตามพื้นหลัง"></i></div></div>
-<div class="actions"><button id="download" data-icon="download" data-i="Download PNG|ดาวน์โหลด PNG"></button><button id="share" data-icon="share" data-i="Share|แชร์" aria-haspopup="dialog"></button><button class="square" id="save" data-icon="heart" data-tip="Save plate|บันทึกป้าย"></button></div>
+<div class="field" id="provinceField"><label for="province" data-i="Province|จังหวัด">จังหวัด</label><div class="control"><i data-icon="pin"></i><select id="province"></select><i id="provinceLock" data-icon="lock" data-tip="Province set by background|จังหวัดกำหนดตามพื้นหลัง"></i></div></div>
+<div class="actions"><button id="download" data-icon="download" data-i="Download PNG|ดาวน์โหลด PNG">ดาวน์โหลด PNG</button><button id="share" data-icon="share" data-i="Share|แชร์" aria-haspopup="dialog">แชร์</button><button class="square" id="save" data-icon="heart" data-tip="Save plate|บันทึกป้าย"></button></div>
 </section></div>
-<section class="catalog"><div class="row"><h2 data-i="Plate backgrounds|พื้นหลังป้ายทะเบียน"></h2><div class="control search"><i data-icon="search"></i><input type="search" id="search" /></div></div>
+<section class="catalog"><div class="row"><h2 data-i="Plate backgrounds|พื้นหลังป้ายทะเบียน">พื้นหลังป้ายทะเบียน</h2><div class="control search"><i data-icon="search"></i><input type="search" id="search" /></div></div>
 <div id="filters"></div><div id="grid"></div><button id="more"></button></section>
-<footer><span data-i="For visual previews only|สำหรับจำลองภาพเท่านั้น"></span><button id="about" data-i="Sources & typography|แหล่งข้อมูลและแบบอักษร"></button></footer>
+<section class="examples">
+<h2 data-i="Try a Thai license plate combination|ลองจัดหมวดอักษรและเลขทะเบียนรถ">ลองจัดหมวดอักษรและเลขทะเบียนรถ</h2>
+<p data-i="Select an example to edit it. Enter a prefix and one to four digits, or use the Thai keyboard beside the prefix.|เลือกตัวอย่างเพื่อแก้ไข ใส่หมวดอักษรและเลขทะเบียน 1–4 หลัก หากไม่มีแป้นพิมพ์ไทย ให้กดไอคอนข้างช่องหมวดอักษร">เลือกตัวอย่างเพื่อแก้ไข ใส่หมวดอักษรและเลขทะเบียน 1–4 หลัก หากไม่มีแป้นพิมพ์ไทย ให้กดไอคอนข้างช่องหมวดอักษร</p>
+<div class="exampleList">
+<button data-example="car" data-prefix="กข" data-number="99">
+<img loading="lazy" width="760" height="342" src="assets/examples/standard.webp" data-alt="White Bangkok car plate กข 99|ป้ายทะเบียนรถยนต์พื้นขาว กข 99 กรุงเทพมหานคร" alt="ป้ายทะเบียนรถยนต์พื้นขาว กข 99 กรุงเทพมหานคร">
+<span data-i="Standard car plate|ป้ายรถยนต์ส่วนบุคคล">ป้ายรถยนต์ส่วนบุคคล</span></button>
+<button data-example="38" data-prefix="ขก" data-number="789">
+<img loading="lazy" width="760" height="342" src="assets/examples/chiang-mai.webp" data-alt="Chiang Mai auction plate ขก 789|ป้ายประมูลเชียงใหม่ ขก 789" alt="ป้ายประมูลเชียงใหม่ ขก 789">
+<span data-i="Chiang Mai graphic plate|ป้ายกราฟิกเชียงใหม่">ป้ายกราฟิกเชียงใหม่</span></button>
+<button data-example="66" data-prefix="กม" data-number="9999">
+<img loading="lazy" width="760" height="342" src="assets/examples/phuket.webp" data-alt="Phuket graphic plate กม 9999|ป้ายทะเบียนกราฟิกภูเก็ต กม 9999" alt="ป้ายทะเบียนกราฟิกภูเก็ต กม 9999">
+<span data-i="Phuket graphic plate|ป้ายกราฟิกภูเก็ต">ป้ายกราฟิกภูเก็ต</span></button>
+</div>
+</section>
+<section class="guide">
+<h2 data-i="About the plate simulator|คำถามเกี่ยวกับการจำลองป้ายทะเบียน">คำถามเกี่ยวกับการจำลองป้ายทะเบียน</h2>
+<details><summary data-i="How do I change the province on a Thai number plate?|เปลี่ยนจังหวัดบนป้ายทะเบียนได้อย่างไร">เปลี่ยนจังหวัดบนป้ายทะเบียนได้อย่างไร</summary>
+<p data-i="Choose Private car under Plate type, then select a province. Graphic auction plates keep the province shown in the artwork. To change it, search for another province in Plate backgrounds.|เลือกประเภทรถยนต์ส่วนบุคคล แล้วเลือกจังหวัดได้ตามต้องการ ป้ายประมูลกราฟิกจะแสดงจังหวัดตามภาพ หากต้องการเปลี่ยน ให้ค้นหาชื่อจังหวัดในส่วนพื้นหลังป้ายทะเบียน">เลือกประเภทรถยนต์ส่วนบุคคล แล้วเลือกจังหวัดได้ตามต้องการ ป้ายประมูลกราฟิกจะแสดงจังหวัดตามภาพ หากต้องการเปลี่ยน ให้ค้นหาชื่อจังหวัดในส่วนพื้นหลังป้ายทะเบียน</p></details>
+<details><summary data-i="Can I compare two registration numbers?|เปรียบเทียบเลขทะเบียนหลายแบบได้ไหม">เปรียบเทียบเลขทะเบียนหลายแบบได้ไหม</summary>
+<p data-i="Tap the heart to save your first design. Change the letters or digits and save again. Open Saved plates to see the designs together on this browser.|กดรูปหัวใจเพื่อบันทึกแบบแรก จากนั้นเปลี่ยนหมวดอักษรหรือเลขทะเบียนแล้วบันทึกอีกครั้ง เปิดเมนูป้ายที่บันทึกเพื่อดูแบบต่าง ๆ ในเบราว์เซอร์นี้">กดรูปหัวใจเพื่อบันทึกแบบแรก จากนั้นเปลี่ยนหมวดอักษรหรือเลขทะเบียนแล้วบันทึกอีกครั้ง เปิดเมนูป้ายที่บันทึกเพื่อดูแบบต่าง ๆ ในเบราว์เซอร์นี้</p></details>
+<details><summary data-i="Can I reserve a plate number here?|จองเลขทะเบียนรถที่นี่ได้ไหม">จองเลขทะเบียนรถที่นี่ได้ไหม</summary>
+<p data-i="PlateStudio creates virtual previews only. It cannot check number availability, reserve a registration or issue a valid license plate.|PlateStudio ใช้จำลองภาพป้ายทะเบียนเท่านั้น ไม่สามารถตรวจสอบเลขว่าง จองเลขทะเบียน หรือออกป้ายทะเบียนจริงได้">PlateStudio ใช้จำลองภาพป้ายทะเบียนเท่านั้น ไม่สามารถตรวจสอบเลขว่าง จองเลขทะเบียน หรือออกป้ายทะเบียนจริงได้</p></details>
+</section>
+<footer><span data-i="For visual previews only|สำหรับจำลองภาพเท่านั้น">สำหรับจำลองภาพเท่านั้น</span><button id="about" data-i="Sources & typography|แหล่งข้อมูลและแบบอักษร">แหล่งข้อมูลและแบบอักษร</button></footer>
 </main>
 <dialog aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="square" id="close" data-icon="x" data-tip="Close|ปิด"></button></div><div id="body"></div></dialog>
 <div id="toast" role="status"></div>

@@ -1,6 +1,8 @@
 # PlateStudio
 
-Open index.html in Chrome or Edge. To host on a static server, copy index.html, style.css, all four top-level JavaScript files and assets/.
+Open index.html in Chrome or Edge. For static hosting, include both HTML entry points, style.css, the four top-level JavaScript files, assets/, robots.txt and sitemap.xml.
+
+The [Thai simulator](https://chokdeets.com/) is the default page. The [English simulator](https://chokdeets.com/en/) has its own URL. Both pages provide translated HTML, a self-referencing canonical URL and matching language links. Keep the two pages in sync when changing the interface, examples or search descriptions.
 
 เปิด index.html ใน Chrome หรือ Edge ได้โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต กรอกหมวดอักษร 1–3 ตัว เลือกจังหวัดได้สำหรับป้ายทั่วไป ส่วนป้ายกราฟิกจะกำหนดจังหวัดตามพื้นหลัง ปุ่มหัวใจจะเก็บรายการไว้ในเบราว์เซอร์นี้เท่านั้น
 

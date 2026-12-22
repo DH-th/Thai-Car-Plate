@@ -14,7 +14,10 @@ download:'M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
 check:'m5 12 5 5 9-10',x:'m6 6 12 12M6 18 18 6'
 }
 function icon(key,size=19){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[key]+'"/></svg>'}
-let lang='en',filter=0,limit=18,list=[],timer
+let lang=document.documentElement.lang,filter=0,limit=18,list=[],timer
+const localFile=location.protocol==='file:'
+// Keep all asset paths rooted at the same directory after a language switch.
+document.querySelector('base').href=document.baseURI
 const defaults={id:1,area:1,prefix:'1กก',num:'8888',code:'10'}
 let state={...defaults},saved=[]
 function normalizePlate(s){
@@ -24,7 +27,10 @@ function normalizePlate(s){
  s.prefix=cleanPrefix(d,s.prefix)||fallback
  return s
 }
-try{saved=JSON.parse(localStorage.plateStudio||'[]').filter(s=>design(s.id));lang=localStorage.plateLanguage==='th'?'th':'en'}catch{}
+try{
+ saved=JSON.parse(localStorage.plateStudio||'[]').filter(s=>design(s.id))
+ if(localFile&&['en','th'].includes(localStorage.plateLanguage))lang=localStorage.plateLanguage
+}catch{}
 const tr=str=>str.split('|')[lang==='th'?1:0]||str.split('|')[0]
 const dialog=document.querySelector('dialog')
 function tip(el,t){el.title=tr(t);el.setAttribute('aria-label',tr(t))}
@@ -36,13 +42,26 @@ function button(txt,action,parent){const b=document.createElement('button');b.te
 function options(el,items){el.replaceChildren(...items.map(([v,t])=>new Option(t,v)))}
 function localize(l){
  lang=l;document.documentElement.lang=l
- try{localStorage.plateLanguage=l}catch{}
+ if(localFile)try{localStorage.plateLanguage=l}catch{}
  for(const el of document.querySelectorAll('[data-i],[data-icon],[data-tip]')){
  const {i,icon:key,tip:t}=el.dataset
+ if(el.tagName==='META'){el.content=tr(i);continue}
  el.innerHTML=(key?icon(key,key==='reset'?16:19):'')+(i?tr(i):'')
  if(t)tip(el,t)
  }
- for(const id of ['en','th'])$(id).classList.toggle('selected',l===id)
+ for(const el of document.querySelectorAll('[data-alt]'))el.alt=tr(el.dataset.alt)
+ for(const id of ['en','th']){
+  $(id).classList.toggle('selected',l===id)
+  if(l===id)$(id).setAttribute('aria-current','page')
+  else $(id).removeAttribute('aria-current')
+ }
+ const canonical=document.querySelector('link[hreflang="'+l+'"]').href
+ document.querySelector('link[rel=canonical]').href=canonical
+ const og=key=>document.querySelector('meta[property="og:'+key+'"]')
+ og('url').content=canonical
+ og('title').content=document.title
+ og('description').content=document.querySelector('meta[name=description]').content
+ og('locale').content=l==='th'?'th_TH':'en_US'
  $('saved').setAttribute('aria-label',tr($('saved').dataset.i))
  $('search').placeholder=tr('Search backgrounds|ค้นหาพื้นหลัง')
  $('search').setAttribute('aria-label',$('search').placeholder)
@@ -90,7 +109,8 @@ function indexOfPlate(){
  return saved.findIndex(p=>JSON.stringify(normalizePlate({...p}))===current)
 }
 function paint(){
- render($('plate'),{...state})
+ $('plate').setAttribute('aria-label',[tr(design(state.id).name),state.prefix,state.num].join(' '))
+ render($('plate'),{...state}).then(()=>{$('initialPlate').hidden=true})
  const liked=indexOfPlate()!==-1
  $('save').classList.toggle('liked',liked)
  $('save').setAttribute('aria-pressed',liked)
@@ -143,7 +163,26 @@ function cycle(step){
  limit=Math.max(limit,idx+1);choose(pool[idx])
 }
 $('prev').onclick=()=>cycle(-1);$('next').onclick=()=>cycle(1)
-$('en').onclick=()=>localize('en');$('th').onclick=()=>localize('th')
+for(const id of ['th','en']){
+ if(localFile)$(id).href+='index.html'
+ $(id).onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return
+  if(!localFile&&lang!==id)history.pushState(null,'',$(id).href)
+  e.preventDefault()
+  if(lang!==id)localize(id)
+ }
+}
+if(!localFile)window.addEventListener('popstate',()=>localize(location.pathname.endsWith('/en/')||location.pathname.endsWith('/en/index.html')?'en':'th'))
+for(const btn of document.querySelectorAll('[data-example]')){
+ btn.onclick=()=>{
+  const {example,prefix,number}=btn.dataset
+  state={...defaults,id:example==='car'?example:Number(example),prefix,num:number}
+  filter=0;limit=18;$('search').value=''
+  sync()
+  $('prefix').focus({preventScroll:true})
+  document.querySelector('h1').scrollIntoView({behavior:'smooth'})
+ }
+}
 $('reset').onclick=()=>{state={...defaults};filter=0;limit=18;$('search').value='';sync()}
 $('expand').onclick=async()=>{
  const scene=$('scene')
