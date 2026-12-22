@@ -8,7 +8,7 @@ const featured=[1,38,66,64,2,11,81,45,12,5,79,80,23,56,72,13,43,46]
 for(const id of [...featured,...provinces.map((_,i)=>i).filter(i=>i&&!featured.includes(i))]){
  const area=id>78?1:id,p=provinces[area]
  const version={1:' · V1',81:' · Gold| · ทอง',79:' · Van| · รถตู้',80:' · Pickup| · กระบะ'}[id]?.split('|')||[]
- add(id,p.en+(version[0]||'')+'|'+p.th+(version[1]||version[0]||''),1,'url(assets/provinces/'+id+'.webp)',id===79?blue:id===80?green:black,'car','',area)
+ add(id,p.en+(version[0]||'')+'|'+p.th+(version[1]||version[0]||''),1,'url(assets/previews/'+id+'.webp)',id===79?blue:id===80?green:black,'car','',area)
 }
 add('car','Private car|รถยนต์ส่วนบุคคล')
 add('van','Private van|รถตู้ส่วนบุคคล',2,white,blue,'car','นข')

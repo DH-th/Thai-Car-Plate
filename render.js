@@ -25,8 +25,38 @@ function glyphPath(key){
  if(!paths.has(key))paths.set(key,new Path2D(lettering[key][2]))
  return paths.get(key)
 }
-const fontsReady=Promise.all([document.fonts.load('600 100px Loop','กขกรุงเทพมหานคร'),document.fonts.load('600 100px DM','TC')])
-async function render(canvas,s,resolution=3){
+// Keep the same diagonal and opacity on every plate, including portrait layouts.
+function drawWatermark(ctx,width,height,columns=width<height?2:3){
+ const dx=width/columns
+ const dy=height/Math.max(1,Math.round(height/(dx*.45)))
+ const scale=Math.min(dx/360,dy/162)
+ ctx.save()
+ ctx.beginPath()
+ ctx.rect(0,0,width,height)
+ ctx.clip()
+ ctx.font='800 32px DM'
+ ctx.textAlign='center'
+ ctx.textBaseline='middle'
+ ctx.fillStyle='rgba(23,46,89,.15)'
+ ctx.strokeStyle='rgba(255,255,255,.23)'
+ ctx.lineWidth=1.5
+ ctx.lineJoin='round'
+ for(let y=dy/2;y<height;y+=dy){
+  for(let x=dx/2;x<width;x+=dx){
+   ctx.save()
+   ctx.translate(x,y)
+   ctx.scale(scale,scale)
+   ctx.rotate(-Math.atan(.45))
+   ctx.strokeText(shareCode.domain,0,0,288)
+   ctx.fillText(shareCode.domain,0,0,288)
+   ctx.restore()
+  }
+ }
+ ctx.restore()
+}
+
+const fontsReady=Promise.all([document.fonts.load('600 100px Loop','กขกรุงเทพมหานคร'),document.fonts.load('600 100px DM','TC'),document.fonts.load('800 32px DM',shareCode.domain)])
+async function render(canvas,s,resolution=3,{composite=false}={}){
  const d=design(s.id),im=picture(d),token=Symbol()
  canvas.token=token
  await fontsReady
@@ -228,4 +258,6 @@ async function render(canvas,s,resolution=3){
  if(d.layout==='travel'){label('THAILAND',362,268,340,66,750);reg(travelCodes[area],653,269,travelCodes[area].length*35,59)}
  else if(!single)region(265.5,75,610)
  }
+ // Composite cards get one continuous watermark after the skyline and plate are combined.
+ if(!composite)drawWatermark(c,W,H)
 }
