@@ -50,6 +50,7 @@ function localize(l){
  if(t)tip(el,t)
  }
  for(const el of document.querySelectorAll('[data-alt]'))el.alt=tr(el.dataset.alt)
+ $('provinceGallery').href=(l==='en'?'en/':'')+'provinces/'+(localFile?'index.html':'')
  for(const id of ['en','th']){
   $(id).classList.toggle('selected',l===id)
   if(l===id)$(id).setAttribute('aria-current','page')
@@ -249,5 +250,10 @@ $('about').onclick=()=>{
  try{const f=new FontFace('UserPlate',await e.target.files[0].arrayBuffer());await f.load();for(const old of document.fonts)if(old.family==='UserPlate')document.fonts.delete(old);document.fonts.add(f);custom=true;paint();dialog.close()}catch{toast('Cannot load font|ไม่สามารถโหลดฟอนต์ได้')}
  }
  if(custom)button(tr('Restore lettering|คืนค่าแบบอักษร'),()=>{custom=false;paint();dialog.close()},$('body'))
+}
+// Gallery links select artwork only. No registration details go into the URL.
+const linkedDesign=location.hash.match(/^#design-(\d{1,2})$/)
+if(linkedDesign && designs.some(d=>d.region && d.id===Number(linkedDesign[1]))){
+ state.id=Number(linkedDesign[1])
 }
 localize(lang)

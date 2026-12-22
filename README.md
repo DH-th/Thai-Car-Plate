@@ -1,6 +1,8 @@
 # PlateStudio
 
-Open index.html in Chrome or Edge. For static hosting, include both HTML entry points, style.css, the four top-level JavaScript files, assets/, robots.txt and sitemap.xml.
+Open index.html in Chrome or Edge. For static hosting, include index.html, en/, provinces/, style.css, the four top-level JavaScript files, assets/, robots.txt and sitemap.xml. Keep CNAME and the Google verification file in the site root.
+
+The [Thai](https://chokdeets.com/provinces/) and [English](https://chokdeets.com/en/provinces/) galleries list the same designs. Each link selects artwork with a fragment such as `#design-38`. Keep these IDs in sync with catalog.js when adding artwork.
 
 The [Thai simulator](https://chokdeets.com/) is the default page. The [English simulator](https://chokdeets.com/en/) has its own URL. Both pages provide translated HTML, a self-referencing canonical URL and matching language links. Keep the two pages in sync when changing the interface, examples or search descriptions.
 
