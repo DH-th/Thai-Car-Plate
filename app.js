@@ -63,6 +63,7 @@ function localize(l){
  og('title').content=document.title
  og('description').content=document.querySelector('meta[name=description]').content
  og('locale').content=l==='th'?'th_TH':'en_US'
+ window.plateStats?.page()
  $('saved').setAttribute('aria-label',tr($('saved').dataset.i))
  $('search').placeholder=tr('Search backgrounds|ค้นหาพื้นหลัง')
  $('search').setAttribute('aria-label',$('search').placeholder)
@@ -221,6 +222,7 @@ $('download').onclick=async()=>{
  try{
  await render(canvas,{...state})
  const a=document.createElement('a');a.download='Thai-plate-'+state.num+'.png';a.href=canvas.toDataURL('image/png');a.click()
+ window.plateStats?.event('plate_download')
  }catch{toast('Download failed. Open via localhost.|ดาวน์โหลดไม่สำเร็จ กรุณาเปิดผ่าน localhost')}
 }
 function persist(){try{localStorage.plateStudio=JSON.stringify(saved)}catch{toast('Saved for this session only|บันทึกเฉพาะครั้งนี้')}paint()}

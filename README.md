@@ -1,6 +1,6 @@
 # PlateStudio
 
-Open index.html in Chrome or Edge. For static hosting, include index.html, en/, provinces/, style.css, the four top-level JavaScript files, assets/, robots.txt and sitemap.xml. Keep CNAME and the Google verification file in the site root.
+Open index.html in Chrome or Edge. For static hosting, include index.html, en/, provinces/, style.css, all top-level JavaScript files, assets/, robots.txt and sitemap.xml. Keep CNAME and the Google verification file in the site root.
 
 The [Thai](https://chokdeets.com/provinces/) and [English](https://chokdeets.com/en/provinces/) galleries list the same designs. Each link selects artwork with a fragment such as `#design-38`. Keep these IDs in sync with catalog.js when adding artwork.
 
@@ -15,6 +15,22 @@ The [Thai simulator](https://chokdeets.com/) is the default page. The [English s
 Choose Instagram, Facebook or LINE. On devices with file sharing, pick the app in the system share sheet. If your browser cannot share files, the first platform selection downloads the image for you to attach manually. You can also use **Save image** or **Copy image** where available. No post is made automatically. **Download PNG** saves just the watermarked plate. The editor, full screen, saved plates, examples and gallery also display the watermark.
 
 กด **แชร์** เพื่อสร้างภาพ PNG ขนาด 1080 × 1080 พิกเซล พร้อมลายน้ำ chokdeets.com แนวทแยงบนป้ายและพื้นหลัง ด้านล่างเป็นชื่อเว็บไซต์และคิวอาร์โค้ด เลือก Instagram, Facebook หรือ LINE แล้วเลือกแอปในเมนูแชร์ของอุปกรณ์ หากเบราว์เซอร์ไม่รองรับการแชร์ไฟล์ ระบบจะดาวน์โหลดภาพให้แนบในแอปเอง คุณยังสามารถกด **ดาวน์โหลด PNG** เพื่อบันทึกเฉพาะป้ายพร้อมลายน้ำ
+
+## Measuring visits
+
+The four pages share one GA4 web stream. Configure its public measurement ID in metrics.js. The tag is inactive without an ID, outside https://chokdeets.com, or until the visitor opts in. Visitors can change their choice in Cookie settings at the bottom of each page. Disable enhanced measurement in the web stream so that language switches produce one manual page view and automatic download events cannot capture filenames.
+
+Use the GA4 traffic acquisition report for session source and medium, the demographic details report for country, and engagement reports for active time. The QR on new cards opens the homepage with `?qr`, attributed to `plate_card / qr` after consent. Campaign links can also use `utm_source`, `utm_medium` and `utm_campaign` with short public labels.
+
+| GA4 event | What it counts |
+|---|---|
+| `plate_download` | An initiated download of the plate PNG |
+| `share_image_download` | A share card download, including the automatic browser fallback |
+| `share_click_instagram`, `share_click_facebook`, `share_click_line` | Taps on the named platform button |
+| `share` | A resolved Web Share request. The browser cannot confirm the destination or a published post. |
+| `share_image_copy` | Successful copies of the share card to the clipboard |
+
+Keep counts of taps, file downloads and handoffs separate. The same action can trigger more than one of these events. Plate text, local files, filenames, and generated images are excluded from event parameters.
 
 ## Coverage
 

@@ -109,6 +109,7 @@ $('share').onclick=async()=>{
   a.download=filename
   a.click()
   downloaded=true
+  window.plateStats?.event('share_image_download')
  }
  function instructions(network){
   note.textContent=tr(network.help)+' '
@@ -122,6 +123,7 @@ $('share').onclick=async()=>{
  }
  for(const network of networks){
   const btn=button(network.name,async()=>{
+   window.plateStats?.event('share_click_'+network.name.toLowerCase())
    if(!payload){
     if(!downloaded)saveImage()
     instructions(network)
@@ -131,6 +133,8 @@ $('share').onclick=async()=>{
     // Call directly from the click. Waiting for canvas export here loses
     // transient user activation on mobile browsers.
     await navigator.share(payload)
+    // The OS does not reveal the app ultimately selected or whether it posted.
+    window.plateStats?.event('share')
    }catch{
     instructions(network)
    }
@@ -144,6 +148,7 @@ $('share').onclick=async()=>{
   const copy=button(tr('Copy image|คัดลอกภาพ'),async()=>{
    try{
     await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])
+    window.plateStats?.event('share_image_copy')
     note.textContent=tr('Image copied. Paste it into your post or chat.|คัดลอกภาพแล้ว วางภาพในโพสต์หรือแชทได้เลย')
    }catch{note.textContent=tr('Copy unavailable. Use Save image.|คัดลอกไม่ได้ กรุณาใช้ปุ่มบันทึกภาพ')}
   },tools)
