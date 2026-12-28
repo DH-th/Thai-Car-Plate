@@ -92,6 +92,7 @@ select{appearance:none;padding-right:34px;text-overflow:ellipsis;background:whit
 .place img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 2px 6px #2335661a;margin-bottom:14px}
 .place strong,.place span{display:block;overflow-wrap:anywhere}
 .place span{font-size:14px;color:#53617d;padding-right:20px;margin-top:3px}
+.place small{display:block;color:#435373;line-height:1.5;margin-top:8px;padding:8px 18px 0 0;border-top:1px solid #e6eaf3;font-size:14px}
 .place:after{position:absolute;content:'↗';right:14px;bottom:16px;color:var(--blue)}
 .place:hover,.place:focus-visible{border-color:var(--blue);box-shadow:0 4px 14px #2335660e}
 @media(max-width:920px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -106,6 +107,7 @@ select{appearance:none;padding-right:34px;text-overflow:ellipsis;background:whit
  .place img{margin-bottom:9px;border-radius:6px}
  .place:active{background:#edf2ff;border-color:var(--blue)}
  .place span{font-size:13px;padding:0}
+ .place small{font-size:13px;padding-right:0}
  .place:after{display:none}
  .finder{gap:8px;padding:10px 0}
  .finder .control{max-width:none;min-width:0}

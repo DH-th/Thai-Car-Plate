@@ -77,8 +77,8 @@ function gallery(){
  const b=button(tr(g),()=>{filter=i;limit=18;gallery()},$('filters'))
  b.classList.toggle('selected',filter===i);b.setAttribute('aria-pressed',filter===i)
  })
- const query=$('search').value.trim().toLowerCase()
- list=designs.filter(d=>(!filter||d.group===filter||(filter===3&&d.id>78))&&d.name.toLowerCase().includes(query))
+ const match=plateSearch($('search').value)
+ list=designs.filter(d=>(!filter||d.group===filter||(filter===3&&d.id>78))&&match(d.name,d.region))
  $('grid').replaceChildren()
  for(const d of list.slice(0,limit)){
  const el=button('',()=>choose(d),$('grid')),active=d.id===state.id
