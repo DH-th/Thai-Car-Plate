@@ -9,22 +9,36 @@
   'share_click_instagram','share_click_facebook','share_click_line','share'])
  const notice=document.createElement('aside')
  notice.className='wrap metricsNotice'
- notice.innerHTML='<p><span></span> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"></a></p><div class="metricsChoices"><button type="button"></button><button type="button"></button></div>'
- const [decline,accept]=notice.querySelectorAll('button')
+ notice.innerHTML=`<div class="metricsText"><span></span>
+   <button type="button" aria-expanded="false" aria-controls="metricsInfo"></button>
+   <p id="metricsInfo" hidden><span></span> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"></a></p>
+  </div><div class="metricsChoices"><button type="button"></button><button type="button"></button></div>`
+ const more=notice.querySelector('.metricsText button')
+ const info=notice.querySelector('#metricsInfo')
+ function expand(open){
+  info.hidden=!open
+  more.setAttribute('aria-expanded',String(open))
+ }
+ more.onclick=()=>expand(info.hidden)
+ const [decline,accept]=notice.querySelectorAll('.metricsChoices button')
  const settings=document.createElement('button')
  settings.className='metricsSettings'
  settings.type='button'
  document.querySelector('header').after(notice)
  document.querySelector('main').after(settings)
- let choice='',loaded=false,lastPage='',initialized=false
+ let choice='',loaded=false,lastPage='',initialized=false,editing=false
  try{choice=localStorage.getItem(key)||''}catch{}
  function labels(){
   const th=document.documentElement.lang==='th'
   settings.textContent=th?'ตั้งค่าคุกกี้':'Cookie settings'
   notice.setAttribute('aria-label',settings.textContent)
   notice.querySelector('span').textContent=th?
-   'อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อวัดจำนวนผู้เข้าชม ประเทศ แหล่งที่มา เวลาที่ใช้งาน การดาวน์โหลดและการแชร์ไหม เราไม่ส่งเลขทะเบียนหรือหมวดอักษรให้ Google เปลี่ยนใจได้ที่ตั้งค่าคุกกี้ด้านล่าง':
-   'Allow Google Analytics cookies to measure visits, country, traffic sources, active time, downloads and sharing? We exclude your plate letters and numbers. You can change your choice in Cookie settings below.'
+   'อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อวัดการใช้งานเว็บไซต์ไหม':
+   'Allow Google Analytics cookies to measure site usage?'
+  more.textContent=th?'รายละเอียด':'Details'
+  info.querySelector('span').textContent=th?
+   'เราวัดจำนวนผู้เข้าชม ประเทศ แหล่งที่มา เวลาที่ใช้งาน การดาวน์โหลดและการแชร์ โดยไม่ส่งหมวดอักษรหรือเลขทะเบียนให้ Google คุณเปลี่ยนใจได้ที่ตั้งค่าคุกกี้ด้านล่าง':
+   'We measure visits, country, traffic sources, active time, downloads and sharing. We exclude plate letters and numbers. Change your choice in Cookie settings at the bottom of the page.'
   notice.querySelector('a').textContent=th?'นโยบายความเป็นส่วนตัวของ Google':'Google privacy policy'
   decline.textContent=th?'ไม่อนุญาต':'Decline'
   accept.textContent=th?'อนุญาต':'Allow'
@@ -92,6 +106,11 @@
   choice=value
   labels()
   notice.hidden=choice==='yes'||choice==='no'
+  if(notice.hidden){
+   expand(false)
+   if(editing)settings.focus()
+   editing=false
+  }
   if(!changed)return
   if(choice==='yes')start()
   else stop()
@@ -100,7 +119,13 @@
   try{localStorage.setItem(key,value)}catch{}
   apply(value)
  }
- settings.onclick=()=>{notice.hidden=false;notice.scrollIntoView({block:'center'});decline.focus({preventScroll:true})}
+ settings.onclick=()=>{
+  editing=true
+  notice.hidden=false
+  expand(true)
+  notice.scrollIntoView({block:'center'})
+  more.focus({preventScroll:true})
+ }
  decline.onclick=()=>choose('no')
  accept.onclick=()=>choose('yes')
  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(e.newValue||'')})

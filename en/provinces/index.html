@@ -27,10 +27,13 @@
 </div></header>
 <main class="wrap directory">
 <a class="return" href="en/">← Thai license plate generator</a>
-<h1>Thai graphic license plates by province</h1>
-<p class="intro">Explore all 77 provinces, plus Betong. Choose a background to try your Thai letters and number. The province on a graphic plate follows the artwork. For a different province with the same number, switch to a white private car plate in the designer.</p>
+<h1>Thai graphic plates by province</h1>
+<p class="intro">Browse all 77 provinces and Betong. Pick a design to try your own letters and number.</p>
 <div class="finder" hidden>
-<input type="search" aria-label="Search by province" placeholder="Search in Thai or English">
+<div class="control">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>
+<input type="search" enterkeyhint="search" aria-label="Search provinces in Thai or English" placeholder="Find a province">
+</div>
 <output aria-live="polite" data-unit="designs">81 designs</output>
 </div>
 <p id="noPlace" hidden>No matches. Try a shorter name or clear your search.</p>
@@ -280,7 +283,15 @@
 <a class="place" href="en/#design-78">
 <img src="assets/previews/78.webp" alt="Betong graphic plate background" loading="lazy" width="528" height="214">
 <strong>Betong</strong><span lang="th">เบตง</span></a></div></section>
-<p class="intro">These illustrations are for previewing combinations. Artwork can vary by auction year.</p>
+<div class="guide">
+<h2>About provincial auction plates</h2>
+<details><summary>How do the designs vary by province?</summary>
+<p>The Bangkok V1 preview shows the city skyline at sunset. The gold edition uses the same skyline with a yellow sky. The Chiang Mai design features mountains, a golden pagoda and a scene by the water. Artwork may vary by auction year.</p></details>
+<details><summary>Can I change the province and keep my number?</summary>
+<p>A graphic plate keeps the province shown in its artwork. In the designer, choose a different provincial background to keep the number, or select a white private car plate to choose the province separately.</p></details>
+<details><summary>Can I try a number before an auction?</summary>
+<p>Select a design, enter the Thai prefix and one to four digits, then save the preview as a PNG. PlateStudio cannot check availability, reserve a number or place a bid.</p></details>
+</div>
 </main>
 <script src="provinces/gallery.js"></script>
 </body></html>
